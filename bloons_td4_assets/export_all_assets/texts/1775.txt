@@ -1,0 +1,5 @@
+Special missiles 
+--- RECORDSEPARATOR ---
+cause 10x damage 
+--- RECORDSEPARATOR ---
+to MOABS and BFBs

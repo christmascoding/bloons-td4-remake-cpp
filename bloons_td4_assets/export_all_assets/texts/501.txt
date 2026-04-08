@@ -1,0 +1,3 @@
+Each track in your level has to 
+--- RECORDSEPARATOR ---
+have

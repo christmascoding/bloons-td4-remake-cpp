@@ -1,0 +1,3 @@
+The Factory creates 
+--- RECORDSEPARATOR ---
+double size spike stacks.

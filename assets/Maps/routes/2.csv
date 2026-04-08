@@ -1,0 +1,38 @@
+# Bloon path waypoints for Map 2
+# Format: x,y (pixel coordinates relative to 640x640 map image)
+# Manually traced from map image scan data
+# Path: enter top-right, serpentine through inner grid, exit left edge
+475,-20
+475,50
+475,145
+395,145
+395,75
+230,75
+65,75
+65,175
+65,275
+140,275
+140,220
+140,170
+200,170
+200,220
+200,275
+260,275
+260,220
+260,170
+325,170
+325,270
+325,355
+395,355
+395,290
+395,230
+475,230
+475,330
+475,430
+360,430
+245,430
+245,390
+245,350
+130,350
+10,350
+-20,350

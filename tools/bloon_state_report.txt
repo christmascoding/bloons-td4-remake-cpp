@@ -1,0 +1,23 @@
+Bloon State Report
+==================
+
+Preview image: tools\bloon_states_preview.png
+Preview mode: direct bloon frame display (1..6), no synthetic tint compositing
+Missing frame files detected: 0
+
+Runtime glue sprite call-site scan
+----------------------------------
+No runtime code references to glue overlay asset paths were found.
+Current glued visual appears to be tint/state-based, not overlay-sprite based.
+
+Relevant state/tint calls
+-------------------------
+  - src\bloons\Bloon.cpp:155 :: bool Bloon::isSlowed() const {
+  - src\bloons\Bloon.cpp:184 :: if (!isSlowed())
+  - src\bloons\Bloon.cpp:227 :: const bool slowed = isSlowed();
+  - src\bloons\Bloon.cpp:266 :: sprite.setColor(sf::Color(255, 230, 80));
+  - src\bloons\BloonManager.cpp:438 :: void BloonManager::slowAllInRadius(sf::Vector2f pos, float radius, float factor, float duration,
+  - src\projectiles\GlueProjectile.cpp:23 :: _bloonManager->slowAllInRadius(target->getPosition(), _splatterRadius,
+  - src\projectiles\GlueProjectile.cpp:28 :: target->slow(factor, duration);
+  - src\bloons\include\Bloon.hpp:93 :: bool isSlowed() const;
+  - src\bloons\include\BloonManager.hpp:127 :: void slowAllInRadius(sf::Vector2f pos, float radius, float factor, float duration,

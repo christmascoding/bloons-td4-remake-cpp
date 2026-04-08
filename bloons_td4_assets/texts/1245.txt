@@ -1,0 +1,7 @@
+Mortars target an area of the track that you 
+--- RECORDSEPARATOR ---
+choose. Their range is unlimited so they can 
+--- RECORDSEPARATOR ---
+be placed away from the action to free up 
+--- RECORDSEPARATOR ---
+valuable space for other towers.

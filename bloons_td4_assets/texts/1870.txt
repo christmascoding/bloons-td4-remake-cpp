@@ -1,0 +1,7 @@
+Allows detection of 
+--- RECORDSEPARATOR ---
+camo bloons for all 
+--- RECORDSEPARATOR ---
+towers near the 
+--- RECORDSEPARATOR ---
+plane.

@@ -1,0 +1,429 @@
+﻿CGAMES 2012 The 17th International Conference on Computer Games
+
+Proposal of Game Design Document from Software Engineering Requirements 
+Perspective
+
+Mario Gonzalez Salazar, Hugo A. Mitre, Cuauhtémoc José Luis González Sánchez 
+Lemus Olalde Departament d’Informàtica i Enginyeria Industrial
+
+Computer Science Department Escola Politècnica Superior de la Universitat de Lleida 
+Research Center in Mathematics (CIMAT) Lleida, España 
+
+Zacatecas, Zacatecas, México joseluisgs@diei.udl.cat
+remylebv@cimat.mx, hmitre@cimat.mx,
+
+clemola@cimat.mx
+
+Abstract— The Game Design Document (GDD) plays a key role in comparative analysis of GDD documents found in the 
+the design phase of every game development. A poorly elaborated literature. Moreover, the resulting GDD template is formalized 
+GDD can lead to rework and loss of investment in production with other well-known Software Requirements Specification 
+and postproduction phases. To address these issues,  an analysis (SRS) standards. Eventually, the proposal was compared with a 
+of several available GDDs found in the literature was performed, commercial GDD to extract conclusions. 
+contrasting our findings with the best practices from Software 
+Requirements Specification (SRS). Our improved GDD The article is organized as follows: Section II describes the 
+incorporates a common understanding of terms, quality research method used in our research; section III presents a 
+assurance, decision making, definition of relations, boundaries, brief summary of the literature reviewed for our work; section 
+limitations and knowledge of game elements. Finally, our GDD is IV presents our analysis results of GDD proposal and SRS;
+put side by side with a commercial GDD.   section V summarizes the comparison between our improved 
+
+GDD with a commercial GDD; and finally, section VI presents 
+Keywords-component; Game Design; Game Design Document; the conclusions of our work. 
+
+SRS; Software Engineering Requirements; Video Game. 
+II. RESEARCH METHOD
+
+I. INTRODUCTION
+This section addresses the issue of creating a GDD using 
+
+Major software companies are interested in video game requirement engineering principles to avoid rework and loss of 
+development due to its high industry revenues and its growing investment. Thus, we focus on the following research question:  
+capability [1]. The design is the cornerstone of video games 
+companies. The terms video game and game are used as  What characteristics should a GDD have in order 
+synonymous for the sake of variety in the article. Video game to avoid rework and loss of investment in the 
+development has three main stages. Video games are designed production stage? 
+at the preproduction stage, which deliverable is commonly 
+named Game Design Document (GDD). In production stage, 
+the GDD is used for software design, development and We made a literature review in order to find information 
+validation. In the postproduction stage video games are that helps us answer the previous question. Our literature 
+distributed and monitored after delivery, with the purpose to review used editorials such as New Riders Publishing, Addison 
+take corrective actions, along with analysis of company´s Wesley, Wordware Publishing, Thomas Course Technology 
+expectations on the sales and performance of the video game PTR and electronic resources such as Google Scholar, Wiley, 
+product. Therefore, a GDD plays a key role throughout the IEEE, ACM, Springer, Elsevier, Gamasutra, and GameDev. 
+video game development process. 
+
+III. LITERATURE REVIEW
+The complexity of video game design has been addressed 
+
+by the scientific community, specifically in formalizing the Game design and the use of a GDD are common topics in 
+preproduction stage. Some argue that applying requirements the video game field. Regarding the GDD many authors agree 
+engineering best practices may avoid rework during production that there is no established structure for a GDD, since there are 
+stage [2].  Some others point out that a lack of formality in the significant differences from game to game, specially by video 
+GDD reduces investment [3]. In our opinion, requirements games genre   [4–7]. However, there is a set of common 
+engineering best practices may support preproduction and elements of game design. We use these common elements to 
+production stages, by bringing structure, detail and establishing create a structure for a GDD template and the SRS best 
+relationships among video game elements in order of practice to formalize the template.  
+improving the best experiences during the play time.  
+
+A. Game Design Document Structure 
+A formal GDD may provide support to the transition 
+
+between the preproduction stage and production stage, The purpose of this section is to identify the principal 
+reducing rework . We propose an improved GDD based on a sections and structure of a GDD. The elements identified are 
+
+978-1-4673-1121-2/12/$31.00 ©2012 IEEE 81
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:56 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+
+CGAMES 2012 The 17th International Conference on Computer Games
+
+the following: overview, mechanics, dynamics, aesthetics, About the relations, there are different types of 
+experience and assumptions and constraints. requirements and the relations between them need to be clear, 
+1) All authors suggest that a GDD should include a section and cross-referenced to related documents. The specific 
+
+that summarizes the key elements of the game to keep the requirements should be uniquely identifiable. Wiegers [14] 
+eyes on the road [3–10]. Some authors even include a gives a hierarchical description of the requirements types 
+subsection of goals or objectives of the game [6], [7]. We dividing them into business, user and system levels.  
+call this section overview. About the detail, all the specific requirements should be 
+
+2) The term mechanics is used to describe both, elements of stated in conformance with the following characteristics: 
+the game like a player character or an intended interaction correct; unambiguous; complete; consistent; ranked for 
+like a challenge. We decided to separate them in order to importance and/or stability; verifiable; modifiable; traceable. 
+achieve a better order in the structure of the game and a
+good potential for reuse. Among the authors the way of As shown in TABLE I bringing SRS structure, detail and 
+describing the game elements have some commonalities. relations may improve a GDD by: 
+Sections like mechanics, characters or assets list[3–10], 1)  The structure of the specific requirements section 
+but the description sections are not always the same. We introduces best practices, like organizing specific 
+call mechanics to the section referring to the game requirements in which the object organization described in the 
+elements.    SRS standard can be used for bringing together the mechanics. 
+
+3) As mentioned earlier, we divided game elements from 
+game interactions. All authors have common sections that 2) The document references from the introduction section.
+contain the game elements interacting between them and Would be an aid to game developers in identifying how 
+with the player, such as interfaces, levels or artificial documents are connected. Therefore all decisions can be traced
+intelligence [3–10]. We call dynamics to the section backward and forward along the development process.  
+referring to the game interactions. 3) The SRS overall description section may enrich the 
+
+4) What the player perceives by his senses has two main relations of the GDD by making explicit descriptions of the 
+aspects, the visual and the auditory. Most authors cover the assumptions and dependencies. In this way, developers would 
+visual aspects in a document called the art bible. Mark know which parts of the game have to be doubled checked later 
+Baldwin [5] suggests an art section abbreviating the art in the project. The constraints can help the game designers to 
+bible in his template. The auditory is mentioned by some know the limitations or boundaries to take into account when 
+authors [6–8]. We call Aesthetics section to what the designing the game.  
+player perceives by his senses. 
+
+5) Creating enjoyable experiences for the player is The SRS specific requirements section may enhance the 
+fundamental for the game success [11]. Player experiences relations in a GDD. Traceability and stability over game 
+are enriched by mechanics, dynamics and aesthetics of the elements may help to estimate the effort needed when changes 
+game. Playability can be used to link game design to arrive. Ranking importance and stability of game elements are 
+player experience [12]. Therefore, defining the crucial for decision-making tradeoffs. 
+expectations of player experiences may lead to the The GDD detail can be improved by the SRS with a 
+improvement of the game and to the establishment of a definitions, acronyms and abbreviations section. Making the 
+base line to test the experiences in production. No author document easy to read and establish a common language for 
+includes this issue in their GDD. We decided to include a the creation of a GDD among stakeholders during the 
+section called experience to address the expected development process. 
+experiences. 
+
+6) The technical limitations are covered by some authors by 
+including a summary of the technical bible in the GDD [5], TABLE I.  IMPROVEMENT OF GDD WITH SRS 
+[6], [10]. We include a section called assumptions and SRS Sections Characteristics of SRS for GDD improvement
+constraints, because they affect directly the game design Structure Relations Detail
+decisions.  No - Document -Definition 
+
+Introduction improvement. references. acronyms and 
+B. Requirements Engineering Applied to Game Design abbreviations.
+
+No -Assumptions -User 
+In this section we discuss about the formality on a GDD Overall improvement. and characteristics.
+
+understood as the structure, relations and detail it contains. We Description dependences.
+used the IEEE Std 830-1998 [13] (reaffirmed in 2009) for the -Constraints.
+purpose of comparing the SRS with a GDD. -Organizing -Characteristics: -Characteristics: 
+
+specific Traceable, Correct, 
+About the structure, the SRS has three main sections: a) an requirements. ranked for unambiguous, 
+
+introduction that provides an overview of the SRS, b) an importance complete, 
+overall description that contains the general factor that affects Specific and/or stability. consistent,
+the product and its requirements; it provides background for Requirements verifiable, and 
+
+modifiable.
+the requirements, and c) details of the specific requirements -Software 
+that a designer and a tester can use for designing and testing a system 
+system.  attributes.
+
+978-1-4673-1121-2/12/$31.00 ©2012 IEEE 82
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:56 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+
+CGAMES 2012 The 17th International Conference on Computer Games
+
+User characteristics part of the overall description on the used to adjust the interfaces and challenges of the game. The 
+SRS may improve the GDD detail by allowing game designers elements described in the mechanics section are added to a 
+to know who may play the game and to adjust the interface field or levels in the game world. Objectives, rewards and 
+complexity for different gamer profiles.  challenges are described. How the player will learn to play the 
+
+Most of the characteristics of the specific requirements game and how the game can be balanced are sections that 
+from the SRS help to improve the detail in the GDD. A concern to the dynamics too.
+detailed GDD with correct, unambiguous, complete, Aesthetics: There is no support of SRS elements for 
+consistent, verifiable and modifiable game elements is more defining/capturing what a gamer will hear and see. 
+suitable to be used to design the software of the game.  
+Considering software system attributes in a GDD can help to Experience: In this section, on one hand, we add the 
+identify requirements not based on functionality. Besides video importance and stability of the different parts of the game. 
+games have special requirements not addressed right now by Therefore a decision change can be taken knowing the impact 
+any standard [15], additions can be made to consider  of it. On the other hand, we add quality attributes, due that a 
+requirements such as feelings [16] or any other based on the video game is a software product, some of these attributes are 
+user experiences [17]. taken into consideration by current standards and other 
+
+attributes may be incorporated by recent work on feelings and
+Up to this point, from the identified SRS best practices a experiences attributes [18].
+
+GDD should include: 
+ Relations with other documents. TABLE II.  DESCRIPTION OF GDD 
+ Common language for common understanding. General GDD
+ Knowledge of game parts for reviews. Characteristics 
+
+of SRS Section Description SRS
+ Decision making based on tradeoffs of game parts. Characteristics
+
+Overview In this section are Relations with 
+ Limitations or boundaries of video game. Traceable. subsections that other 
+ Relation of complexity with gamer profile. Correct. describes briefly documents.
+ Organization of game requirements. Unambiguous. the important Common 
+
+Complete. aspects of the language for 
+ Requirements traceability for decision making. Consistent. game. common 
+ Requirement characteristics for formality required Verifiable. understanding.
+
+in GDD. Modifiable. Mechanics In this section are Organization of 
+the subsections game
+
+ Quality attributes on video games (e.g. feelings describing the requirements
+and experiences). various elements (objects 
+
+of the game. organization).
+IV. AN IMPROVED GAME DESIGN DOCUMENT Dynamics This section Organization of 
+
+includes game
+This section shows how our proposal is improved with SRS subsections that requirements.
+
+characteristics. TABLE II shows our initial proposal for a GDD describe how the Relation of 
+based on our analysis of reviewed GDDs and incorporating elements of the complexity 
+
+game will take with gamer 
+identified SRS best practices. Noteworthy that our GDD is best action in the profile.
+suited for video games with a progression path with begin and game.
+end, divided in elements like levels, missions or chapters. Next, Aesthetics This section There are no 
+we present the descriptions for each GDD improved section.  includes sounds and 
+
+subsections that images on 
+Overview: There are two principal additions to this section. describe what the SRS.
+
+player perceives 
+One is a reference subsection relating GDD with others directly through 
+documents in the project. The second subsection establishes a their senses. Like 
+common understanding for the document reader by adding what he sees and 
+definitions, abbreviations and acronyms of the document. hears.
+
+Experience This section Decision 
+Mechanics: This section is used to describe objects in the includes making based 
+
+subsections that on tradeoffs of 
+game such as the player avatar or an enemy. Hence, by using highlight game parts.
+the object organization of requirements, mechanics can be important aspects Quality 
+described in a practical way. Categories are used to classify and of the game and attributes on 
+to specify general attributes and behavior that share the what you hope to video games.
+
+achieve from 
+elements that belongs to the category, such as "enemy". these aspects.
+Elements of the game are described by defining its attributes Assumptions In this section are Knowledge of 
+and its behavior and the rules of how elements can interact with and the subsections game parts for 
+
+others. constraints dealing with reviews.
+aspects of the Limitations or 
+
+Dynamics: There are ways of organizing requirements that design boundaries of 
+assumptions and video game.
+
+can be adapted to support the dynamics specification of the limitations of the 
+game, such as features, responses, functional hierarchy and game, either 
+system mode. The gamer profile added in this section can be technical or 
+
+business.
+
+978-1-4673-1121-2/12/$31.00 ©2012 IEEE 83
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:56 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+
+CGAMES 2012 The 17th International Conference on Computer Games
+
+Assumptions and constraints: We add this part to make TABLE III.  GDD FIREBALL COMPARISON 
+explicit the assumptions and constraints of the game. Both Section Fireball Section Our GDD proposal
+affect directly the design decisions on the game. Assumptions 
+had to be checked later in the project and may bring changes to 1.1 Overview 1.1 Game abstract
+
+the game and constraints limit the game design. 1.1 Overview 1.3 Game features
+
+A complete list of all GDD sections can be found on our 1.1 Overview 1.5.3 Target platform
+current template at: 1.2 Vision statement 1.4 Core gameplay
+
+http://www.cimat.mx/~hmitre/GDDTv0.3.pdf 1.3 Branding choices 1.6 Player characteristics
+
+We filled our GDD template with the mechanics and 2.1 Game subsystems 2.2 Core game elements
+
+dynamics sections, based on the Donkey Kong game to show a 2.2 Avatar 2.2 Core game elements
+way of how specify mechanics and dynamics for a given game. 2.3 Controls 3.6 Controls interface
+The document can be seen at: 
+
+2.3.1 Jump profile 2.3.1 Interaction rules
+http://www.cimat.mx/~hmitre/GDD-DKS.pdf   
+
+2.3.2 Slam profile 2.3.1 Interaction rules
+There are other characteristics that affect the whole GDD 2.4 The players goal 3.2.1 Objectives
+
+and not only a specific section as mentioned in TABLE II. 
+Characteristics such as traceable, correct, unambiguous, 2.4 The players goal 3.2.2 Rewards
+
+complete, consistent, verifiable and modifiable are considered 2.5 Gaining Temperature 2.3.1 Interaction rules
+the key drivers for a good definition of a GDD. 2.6.1 Chains - Overview 3.2.1 Objectives
+
+Chains - The chain 
+V. COMPLETENESS, BENEFITS AND DEFICIENCIES OF OUR 2.6.2 counter 2.5 Game log elements
+
+PROPOSED GDD Chains - Font Size of 
+We obtained the benefits or deficiencies of our GDD 2.6.3 the chain counter 3.5 Game interface
+
+comparing it with a GDD example taken from International 2.7 Field reset 3.5 Game interface
+hobo´s company, the GDD of the Fireball video game[19], we 
+use this document as it is one of the few GDDs available of a Environment -
+
+3.1 Components 2.1 Game elements categories
+commercial game and is a well known sample of a GDD 
+published on Gamasutra.  The purpose of this comparative 3.2 Gravity 2.3.1 Interaction rules
+
+analysis is to verify for completeness and to identify the 3.3 Types of blocks 2.2 Core game elements
+benefits and deficiencies of our proposal. 3.4 Burning 2.3.1 Interaction rules
+
+The content in the sections of the Fireball GDD were 3.5 Melting 2.3.1 Interaction rules
+analyzed to see if they fit in any section of our GDD. TABLE Missions/levels/chapters 
+III shows the sections in the Fireball GDD and with the 4.1 Structure - Overview 3.1.2 flow
+equivalent on our GDD proposal.  4.2 Ash 2.5 Game log elements
+
+About completeness, almost all sections of Fireball and 4.3 Rewards 3.2.2 Rewards
+their descriptions were alike with our GDD. The only 
+exception was the version control, not included in our GDD, 4.4 Front End 3.5 Game interface
+
+Fireball call it Delta Log.  4.4.7 The hub 3.2.3 Challenges
+
+Referring to deficiencies, we identified several 4.5 Auto-saving 3.5 Game interface
+improvement areas for our proposal. One is to include a section 4.6 High Level States 3.5 Game interface
+to describe an example when the game mechanics are 
+complicated or difficult to understand. Another area of 4.7 Overlays 3.5 Game interface
+
+improvement is to include a guiding section on how to create Missions/levels/chapters 
+missions / levels / chapters of the game. And the last 4.8 Path progression 3.1.2 flow
+
+improvement is to add a GDD versions control to manage 4.9 Options 3.5 Game interface
+changes in video games stages. Missions/levels/chapters 
+
+4.10 Field list 3.3 description
+5 Audio 4.9-4.5 Aesthetics sound
+
+Missions/levels/chapters 
+6 Templates 3.3 description
+6.2 Stages 3.7 Game learning
+7 Target Audience 1.6 Player characteristics
+
+No equivalences where 
+8 Delta log NA found
+
+978-1-4673-1121-2/12/$31.00 ©2012 IEEE 84
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:56 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+
+CGAMES 2012 The 17th International Conference on Computer Games
+
+Regarding benefits, we found that a part of our proposal ACKNOWLEDGMENTS
+had no equivalence in the GDD of Fireball. Though, useful 
+parts such as game objectives, game justification, initial scope, Consejo Nacional de Ciencia y Tecnología (CONACYT), 
+game balance, experience, constraints and assumptions, and Fondo Mixto de Fomento a la Investigación Científica y 
+document information are important for preproduction, Tecnológica CONACyT – Grupo de Ingeniería de Software –
+production and postproduction stages. Details such as scope, CIMAT Unidad Zacatecas.
+constraints, assumptions, or goals of the game are not treated in
+Fireball GDD even though these have a direct influence on the REFERENCES
+game design decisions. On the other hand, the balance and [1] “Video Game Industry Statics,” 2010 [Online] Available: 
+experience in the Fireball GDD are not mentioned, so in future http://www.esrb.org.
+stages such as implementation, we could not measure these [2] D. Callele, E. Neufeld, and K. Schneider, “Requirements engineering 
+experiences or balance the game easily. and the creative process in the video game industry,” in Requirements 
+
+Engineering, 2005. Proceedings. 13th IEEE International Conference on,
+Finally we note that some Fireball GDD parts are scattered 2005, pp. 240–250. 
+
+and not classified correctly, making it difficult to track parts, [3] E. Bethke, Game Development and Production. Wordware Publishing 
+such as game interface, rewards or the interaction rules of game Inc.; Pap/Cdr edition, 2002, p. 412. 
+elements. This may hinder the usefulness of the document [4] R. Rouse, Game Design, Theory and Practice. Wordware Publishing 
+especially in the implementation stage. Inc.; 2nd Revised edition edition, 2004, p. 704. 
+
+[5] M. Baldwin, “Game Design Document Outline.” 2005.
+[6] S. Rogers, Level Up!: The Guide to Great Video Game Design 
+
+VI. CONCLUSIONS [Paperback]. John Wiley &amp; Sons, 2010, p. 514. 
+In this proposal we analyzed various GDD templates to [7] M. K. Oxland, Gameplay and Design [Paperback]. Addison Wesley; 1 
+
+obtain an initial structure of a GDD, and then we study a SRS edition, 2004, p. 368. 
+standard template looking for improvements of structure, [8] C. Taylor, “Design Template.” 1999 Available: 
+relations and details of GDD. Finally we conducted a http://www.runawaystudios.com. 
+
+comparative analysis of our GDD proposal with a commercial [9] A. Rollings, Andrew Rollings and Ernest Adams on Game Design. New 
+Riders; 1 edition, 2003, p. 648. 
+
+GDD. The purpose of this analysis was to find the degree of 
+completeness, lacks and benefits of our proposal for production [10] B. Bates, Game Design [Paperback]. Premier Press; 2nd Revised edition 
+
+edition, 2004, p. 450. 
+and postproduction stages. [11] J. Schell, The Art of Game Design: A book of lenses [Paperback].
+
+Designing a video game with our GDD can offer: Morgan Kaufmann, 2008, p. 512. 
+[12] L. E. Nacke, A. Drachen, K. Kuikkaniemi, and Y. A. W. D. Kort, 
+
+ SRS improvements such as: common “Playability and Player Experience Research,” Proceedings of the IEEE,
+understanding; quality assurance; decision making 2009. 
+driven impacts; and relations, boundaries, [13] S. Engineering and S. Committee, “IEEE Recommended Practice for 
+limitations and knowledge of game parts. Software Requirements Specifications,” Electronics, vol. 1998, no. 
+
+October. 1998. 
+ Facing commercial example, the proposal offers [14] K. Wiegers, Software Requirements 2. Microsoft Press, 2003, p. 544. 
+
+completeness: game objectives, game justification, 
+initial scope, game balance, experience, [15] D. Callele, E. Neufeld, and K. Schneider, “Requirements engineering 
+
+and the creative process in the video game industry,” in Requirements 
+constraints and assumptions, and document Engineering, 2005. Proceedings. 13th IEEE International Conference on,
+information. 2005, pp. 240–250. 
+
+Even though, our proposal present issues during design [16] D. Callele, E. Neufeld, and K. Schneider, “Emotional Requirements in 
+stage including: Video Games,” 14th IEEE International Requirements Engineering 
+
+Conference (RE’06), pp. 299-302, Sep. 2006. 
+ The skills required to prepare a GDD may need [17] J. L. González Sánchez, N. Padilla Zea, and F. L. Gutiérrez, "Human 
+
+SRS experience and training. Centered Design," vol. 5619. Berlin, Heidelberg: Springer Berlin 
+ Formalization of the GDD may hinder creativity. Heidelberg, 2009, pp. 65-74.
+
+ No versions control. [18] J. L. González Sánchez, F. Montero, N. Padilla Zea, F. L. Gutiérrez, 
+“Playability as Extension of Quality in Use in Video Games,” in 2nd 
+
+ Do not show examples of mechanics. International Workshop on the Interplay between Usability Evaluation 
+ We don’t have a guide on how to make levels. and Software Development (I-USED), 2009. 
+
+Currently, we are using the proposed GDD in different [19] B. I. Down, “Design Document: Play With Fire,” 2007. [Online]. 
+groups of students with different levels of video game Available: http://www.gamasutra.com.  
+development skills to validate its benefits in avoiding rework. 
+As future work case studies will be performed to confirm a 
+reduction of rework and loss of investment. 
+
+978-1-4673-1121-2/12/$31.00 ©2012 IEEE 85
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:56 UTC from IEEE Xplore.  Restrictions apply.

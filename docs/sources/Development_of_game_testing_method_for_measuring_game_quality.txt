@@ -1,0 +1,534 @@
+﻿  Development of Game Testing Method 
+for Measuring Game Quality 
+
+ 
+
+Rido Ramadan Bayu Hendradjaya 
+School of Electrical Engineering and Informatics Data and Software Engineering Research Group 
+
+Institut Teknologi Bandung Institut Teknologi Bandung 
+Bandung, Indonesia Bandung, Indonesia 
+
+rido.ramadan@gmail.com bayu@informatika.org
+ 
+ 
+
+Abstract— The quality of game is one of the factors that may appear in games and there are several books which tell about 
+stop the release of a game. Game testing can be used to measure how to conduct game testing [6-8]. 
+the game quality. Unfortunately, most game testing use user-
+centric approach to test the quality of the game. In this paper, we A game is a subset of software application, therefore we 
+propose a game testing method, which is developed from the can assume that the game can be tested by using the 
+existing game testing approach supplemented with software combination of software testing and existing game testing 
+testing approach to measure the game quality. The game quality approach. However, some questions need to be answered: 
+was derived from software engineering quality model standards 
+and game quality model. The proposed game testing method is 1. Does every single factor in software quality model 
+applied to several case studies. The case studies have applicable and relevant to game? 
+demonstrated how to assess the games in order to obtain the 2. How much priority for each quality factors? 
+meaningful results. The research found that the game quality 
+results can be used by game developers to improve the game. 3. How to adapt the model and method of software 
+
+testing for game case? 
+Keywords— game; measurement; quality; testing The goal of this research is to propose a new game testing 
+
+method to measure the relevant game quality factors, so that 
+I. INTRODUCTION the proposed method can be applied during game production 
+
+Pressman said that a game is a kind of software which cycle [9][10]. The proposed method is then applied to some 
+provides entertainment [1]. A game is a subset of software case studies to evaluate how the methods can help assessing 
+applications, which also demands certain quality to be met the required quality factors. In this research, we focus on the 
+before it can be released. The lack of quality of a game may method for assessing a mobile game for entertainments. 
+prevent the release of it. However, it is not easy for developers In section 2 of this paper, we start with overview of related 
+to assess their own game quality. Therefore the need to be able works regarding game and software quality testing. In section 
+to assess a game is important for the developers. The quality 3, we continue with the analysis of each respective quality 
+assurance and testing process in game development is as 
+important as other software development types.  model and how each model relates to each other. In section 4, 
+
+we explain our proposed game quality model and proposed 
+To test a software is to make sure that the software has game testing method to measure each game quality factors. In 
+
+fulfilled certain quality. Software quality model was first section 5, we give overview on how our proposed method 
+proposed in 1977 by McCall [2] and now there are two popular applied to study cases and the evaluation of the study cases. In 
+software quality model standards, ISO/IEC 25010:2011 section 6, we discuss about the evaluation of our proposed 
+SQuaRE [3] and IEEE STD 1061-1992 [4]. However, our game testing method to asses games, and finally we conclude 
+quick survey to two indie game studios found that they focus our research in section 7.  
+on user feedback to assess their games. Most used techniques 
+for getting user feedback are direct discussion, joint review, II. RELATED WORKS 
+game developer forum, and game exhibition. Our observation 
+to some method conducted by game industry does not A. Software Quality Model 
+implement a software quality model approach and still used a 
+user-centric approach instead [5-8]. For this research, we refer to two software quality model 
+
+standards, IEEE STD 1061-1992 [4] and ISO/IEC 25010:2011 
+In game development, we found that there is still not a SQuaRE [3]. 
+
+confirm standard to define what makes a good game. However 
+there are several proposals based on some best practices which IEEE STD 1061-1992 consists of five quality factors. 
+try to define what should be accomplished to make good Efficiency states the required resources needed to run the 
+games. Ful lerton [5] stated five qualities which should be software. Functionality states the existence of certain 
+
+properties and functions that satisfies user’s needs. 
+
+978-1-4799-7996-7/14/$31.00 ©2014 IE EE
+
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:10 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+
+Maintainability states the effort needed to modify the C. Type of Fun in Games 
+software. Portability states the ability for software to be 
+
+	   The ultimate goal of game as entertainment is to entertain 
+transferred to another platform. Reliability states the capability the players, thus fun of games is a very important factor. 
+of software	   working under pressure. Usability states how easy Unfortunately, there is no clear-cut definition of fun nor how 
+software to 	  be used. fun can be achieved [15], but there are several factors which 
+
+ISO/IEC	    25010:2011 SQuaRE is software quality model can contribute to the fun of games [16-18]. 
+revised ver	  sion of ISO/IEC 9126 [11-13]. ISO/IEC 25010 is 
+
+	   Fun due to uncertainty or uncertainty fun is born because 
+divided into two categories, quality in use encompasses the the game itself is unpredictable, whereas predictable games is 
+outcomes o	   f interaction with system, while product quality boring. Fun due to imposed challenge or challenging fun is 
+encompasse	  s the properties of the product itself. born from the sense of achievement after overcoming the 
+
+Quality 	   in uses consists of five quality factors. hardship the game offered. Relaxing fun is born due to the 
+Effectivene	  ss states the accuracy and the completeness with accessibility of the game. Social fun is born because can do 
+which user	  s achieve specified goals. Efficiency states the social interaction with other players. Fun due to immersion or 
+required res	  ources expended to achieve the goals. Satisfaction immersive fun is born because the players feel attached to the 
+states how satisfied users during operating the product. game world and be an important part of the game, whereas 
+Freedom from risk states the degree to which product they can decide the outcome of the game. 
+mitigates the danger posed towards users. Context coverage 
+states the overview of four above in and beyond the context III. ANALYSIS ON QUALITY FACTORS 
+usage. Before we proposed a new game testing method based on 
+
+Product quality consists of eight quality factors. Functional current game testing method augmented with software testing 
+states the degree of product that meet stated requirement. method, first, we had to analyze the software quality factors 
+Performance efficiency states the performance relative to the needed and relevant for game domain. 
+amount of available resource. Compatibility states the 
+capability of product to exchange information with other In order to determine which quality factors are relevant for 
+products in a shared environment. Usability states game testing, we mapped the similarity of each factors from 
+understandability which satisfies the product quality in use three different sources. Table I show the mapping of three 
+factors. Reliability states the capability of product to work quality models. Mapping was done by having the factors in the 
+under pressure. Security states the degree of data and first three columns which have similar definition or closely 
+information protection. Maintainability states how easy for related grouped as one in the column referred as. 
+product to be modified. Portability states the capability of 
+product to be transferred and work in other environment. TABLE I.  QUALITY FACTORS MAPPING 
+
+Not every ISO/IEC 25010 factors has its own metric yet. Fullerton 
+ISO/IEC 25010 IEEE STD-1061 Referred as 
+
+Some of the quality factors stated above has the metric defined Model 
+in ISO/IEC 25022:2012 product quality measurement [14], Usage 
+while refer to the appropriate metric in ISO 9126-2 [12] or ISO Efficiency - - 
+
+Efficiency 
+9126-3 [13]. Effectiveness - - Effectiveness 
+
+Satisfaction - Fun Fun 
+B. Game Quality Factors Model - - Balanced Balanced 
+
+Fullerton states there are five quality factors for game Freedom from 
+- - Risk-free 
+
+which is needed to be fulfilled [5]. Functional means the Risk 
+game’s feature is playable and operating well. Functional is Context 
+
+- - Coverage 
+tested via the accomplishment of each playtest scenario. coverage 
+Internally complete indicates all rules, branches, and Functional Functionality Functional Functional 
+conditions has been properly addressed. It is tested via Internally 
+observation of inexistency of three types of errors during  - Completeness 
+
+Complete 
+playtest. Balanced indicates the game’s difficulty is just fit, not Performance 
+too hard and not too easy. Balanced is tested via discussion or Efficiency - Performance 
+
+efficiency 
+questionnaire about the game difficulty and game progression. Service 
+Fun means the game is engaging, entertaining, challenging, Compatibility - - 
+
+Compatibility 
+and makes player keeps coming and coming. Fun is very Usability Usability Accessible Usability 
+subjective, therefore it is tested via questionnaire or direct Reliability Reliability - Reliability 
+feedback from players. Accessible means the game is easy to Security - - Security 
+understand, easy to learn and intuitive enough. Accessible can 
+be tested by observing the player capability to navigate and Maintainability Maintainability - Maintainability 
+
+grasp the control of the game and the time needed to learn the Portability Portability - Portability 
+
+user interface.  
+
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:10 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+
+In case of game domain, not all contents of Table I are A. Game Testing Disciplines 
+strongly relevant with game testing. We omit several factors 
+
+	   Our proposed game testing method consists of nine 
+with explanation as follow. 
+
+	   disciplines, each discipline corresponds to the respective game 
+Usage efficiency: it is not important for game to be finished quality factors or subfactors (see Fig. 2). 
+
+in reasonab	  le time for user. Some games are designed to be 
+	   Fun is related to player engagement during playing game. 
+
+time-bounded, but player time invested in-game is not Fun is a qualitative and subjective quality factor, thus it is 
+something 	  important. Effectiveness: in game case, it is not measured using user satisfaction questionnaire. Elements that 
+important w	  hether the player playing it right (effective) or not. commonly affect the fun of games are gameplay, graphics, 
+Risk-free fa	  ctor is not considered as important because the way sound, storyline, and players interaction. To measure those 
+people play	  ing video games does not harm players themselves. elements, we devise questionnaire for each element with 
+Coverage is	   not important because games do not have solution scaling of 1 – 10 whereas 1 is the worst and 10 is the best. 
+coverage fo	  r problem. Reliability can be considered as part of 
+functional. Security is not covered in our proposed model  
+because we	  	   only consider the games as client object, whereas 
+security mostly applied for games server security. 
+
+By having several quality factors omitted, we propose 
+relevant game quality factors as follows (see Table II). 
+
+TABLE II.  PROPOSED GAME QUALITY FACTORS 
+
+No Factors Sub-factors 
+Fun 
+
+1. User Experience Balanced 
+Usability 
+Functional  Feature Availability 
+Performance 
+
+2. Functional 
+Internally Complete 
+Service Compatibility  
+
+3. Maintainability - 
+Fig. 2. Proposed game testing disciplines. 
+
+4. Portability - 
+ Balance is related to player progression, game difficulty 
+Our proposed game quality factors define things that are escalation, and reward/punishment fairness. Balance is tested 
+
+needed to be achieved during the process of game testing. How by progression testing, where players need to traverse and 
+to test or measure the quality elaborated in section IV. progress the game to feel the balance of difficulty and the 
+
+fairness of reward/punishment, then continued by questionnaire 
+and some metric calculation such as duration of survivability, 
+
+IV. PROPOSED GAME TESTING METHOD degree of fairness, and game learning curve. Game learning 
+We proposed a new game testing method based on the curve is related to type of fun in games and with the 
+
+derived game testing quality stated in our analysis. In order to questionnaire, it can be determined whether the game learning 
+be game-specific, our proposed method should focus in both curve is ideal to the game type or not. 
+the user and engineering quality factors, more compact than 
+ISO standard model and has wider coverage than Fullerton Usability is related to user experience. Elements that may 
+model. Fig. 1 shows the comparison between the four models. affect usability are understandability, intuitiveness, and 
+
+consistency. Usability testing uses questionnaire which asks 
+about how visible game features, how easy to understand the 
+game and control, does icon easy to understand, etc. Each 
+question use 1 – 10 scales whereas 1 is the worst and 10 is the 
+best. 
+
+Feature availability defines degree of which features 
+works as expected it deemed to be. During development, 
+functional should be tested using unit testing, while in during 
+test to players functional is tested by black box testing 
+technique [19]. In our proposed method, feature availability 
+
+ testing simplify software functionality black box testing by 
+Fig. 1. Comparison between models. only prioritizing success and failure, in which failure given 
+
+severity scale from very severe error until light error. In order 
+to test thoroughly can be conducted during ad-hoc testing [7]. 
+
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:10 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+
+Performance is related to resource utilization during run. Maintainability and portability testing are considered as 
+Performance is measured by using profiling tools integrated low priority testing, since they do not affect nor alter both 
+on game e	  ngines. Most commonly metric used to measure player experience and user experience. Testing for the quality 
+game perfo	  rmance is FPS, states for Framerate-per-Second. factors are conducted to measure how easy the game to be 
+Most game	  s target only 60 FPS or 30 FPS as the ideal game ported to other platforms and to be modified for updating 
+FPS, howev	   er in our proposed method, FPS stability is more purpose. 
+important t	  han achieving target FPS. Anything below 30 FPS 
+is considere	  d as unplayable and having bad performance. C. Game Testing Flow 
+
+Interna	  lly complete is related to rule completeness and Not every testing discipline stated in section IV needs to be 
+coverage o	  f branching inside game functionality. Internally conducted by tester. Testing that is closer to source code can be 
+completene	  ss of games is tested by free ad-hoc testing. It is conducted directly by the game developer, while testing that is 
+shown by t	  he existences of bug report related to 1) loophole: closer to product should be conducted directly to players as 
+glitch or v	  ulnerability which can be exploited to cheat the game tester. Details of the game testing flow are shown in 
+game, 2) de Table III. 
+
+	  ad-end: error which makes player cannot continue 
+the game progression or worse cause the game to crash. 
+
+Service compatibility is an exclusive form of functionality TABLE III.  TESTING FLOW, TOOLS, AND STAKEHOLDERS 
+which defines the degree of workability of external service Session Quality Tools/Tech Stakeholder 
+inside the game code. Some external service commonly used 
+since 2010 are Facebook [20] and Twitter [21] which allow Deployment 
+
+Portability Developer 
+their functionality embedded or invoked from inside the game. Device 
+
+Pre-playtest 
+Service compatibility testing is similar to feature availability Static analysis 
+
+Maintainability Developer 
+testing. tools 
+
+Game engine Developer 
+Maintainability defines the degree of effort needed to Performance 
+
+Profiling tools Tester 
+maintain and modify the game for later purpose. Better 
+maintainability is attained by having smaller software size, Usability (practical) Ad-hoc testing Tester 
+
+fewer lines of code, and lesser code complexity. Ad-hoc testing 
+Feature Availability Tester 
+
+Maintainability measurement is gained from code analysis During Test sheet 
+tools. playtest Service Ad-hoc testing 
+
+Tester 
+Compatibility 
+
+Portability defines the degree of game transferability from Test sheet 
+
+initial platform to other platforms. In our proposed method, Internally Ad-hoc testing 
+Tester 
+
+portability is measured from its external metric, that is how Complete Bug report 
+many platform the game supported. Choosing game engine Balance (practical) Ad-hoc testing Tester 
+which by default support multiple platforms can help achieving Joint review Developer 
+better portability. Fun (result) 
+
+Questionnaire Tester 
+Joint review Developer 
+
+B. Priority of each Testing Discipline Post-playtest Balance (result) 
+Questionnaire Tester 
+
+In our proposed game testing method, each discipline is Joint review Developer 
+given priority to help game developers focus on fixing and Usability (result) 
+
+Questionnaire Tester 
+improving which game quality needed to be addressed first. 
+We proposed three level of testing priority: high, medium, and  
+low. Before deciding the players chosen to be tester, game 
+
+Fun and feature availability testing are considered as high developer should provide the required profile or demographic 
+priority testing. Games which fail to meet player expectations target of what kind of people will be hired as tester. 
+are considered not fun and it must be redesigned as soon as 
+possible. On the other hand, feature testing tests multiple V. EVALUATION PROCESS 
+features. Players are very unforgiving about not working or In order to verify the proposed game testing method as 
+unfinished features. These two quality factors are deemed as game quality measurement, the proposed method must be able 
+very important factors because they not just affect but also alter to assess games and yield meaningful result. 
+the player experience, thus fun and feature availability are 
+high priority testing. Proposed game testing was conducted to assess two mobile 
+
+games. The testing process followed the specified guidelines 
+Usability, balance, performance, and internally complete flow stated in Table III. First, the two games were run on 
+
+are considered as medium priority testing. Both usability and specified devices in order to measure the portability and 
+performance affect user experience, especially intuitiveness, maintainability quality. 
+understandability, and smoothness of gameplay. Both balance 
+and completeness may affect player experience in term of Then, the devices with respective games were tested to 
+fairness of playing. Fairness potentially affects the fun of tester. Each game was tested to 10 people from different 
+games, but it is latent and indirect. background. The tester profiles which tested the game were 
+
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:10 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+
+casual mobile gamers, console core gamers, puzzle addict used as a decision-making tools to decide the improvement 
+gamers, indie game studio head of quality assurance, and indie should be made to the game. 
+game studio	    game designer. 
+
+	   To improve the research, the proposed game testing should 
+During 	  the testing process, all testers could fill the test be applied to more than just mobile games. The result of the 
+
+sheets and the questionnaires. Some of the features in the wider coverage type of games can be used to gather more 
+feature test 	  sheet were unable to be tested due to the technical information regarding the threshold for each game quality 
+problem an	  d some unpredictable bugs occured during their factor to dictates whether the game is good or not and how to 
+playtest ses	  sion. All of the testers were able to understand the improve the quality it lacking in the future development. 
+game meas	  urement metric and fill the questionnaire with 
+meaningful	   results (see Appendix for testing summary). This paper is part of game assessment research. This 
+
+proposed game testing may be expanded or included in a new 
+In the e	  nd of the testing session, we summarized all of the topic entitled game review models using multiple trusted 
+
+questionnai	  res and test sheets results. The quality judgments sources. 
+were given	   based on the average value of all the respective 
+answer’s va	  lues. For the multiple choices answers, the quality REFERENCES 
+judgments were given based on modus values. Finally, the 
+judgments of the games were given to the developer as user [1] R. S. Pressman, Software Engineering: A Practitioner Approach, 5th ed., 
+
+New York City: John Wiley & Sons, 2001. 
+feedback and also as the baseline for improvement in the next 
+production cycle. [2] J. P. Cavano & J. A. McCall, “A framework for the measurement of 
+
+software quality,” in ACM SIGSOFT Software Engineering Notes, 3(5), 
+1978, pp. 133–139. 
+
+VI. DISCUSSIONS [3] Systems and Software Engineering - Systems and Software Quality 
+Requirements and Evaluation (SQuaRE) - System and Software Quality 
+
+From the study case, we discussed about the proposed Models, ISO/IEC 25010, 2011. 
+game testing method to several people from game testing & [4] IEEE Standard for a Software Quality Metrics Methodology, IEEE Std. 
+quality assurance and how the result of the testing itself. From 1061, 1992. 
+the discussion, it can be stated that our proposed game testing [5] T. Fullerton, Game Design Workshop: A Playcentric Approach to 
+method can measure the game quality of the current build and Creating Innovative Games, 2nd Ed., Burlington: Elsevier, 2008. 
+successfully provide game quality report. The game quality [6] H. M. Chandler, Game Production Handbook, Sudbury: Jones and 
+report can be used as feedback for the game developer to Bartletts Publishers, 2010. 
+decide which part of the game should be fixed and improved in [7] L. Levy. & J. Novak, Game Development Essentials: Game QA & 
+the next game production cycle. The report also can be used to Testing, New York City: Cengage Learning, 2009. 
+measure whether the game is getting better or worse compared [8] C. P. Schultz, R. Bryant, & T. Langdell, Game Testing: All in One, 
+to the previous build. Boston: Thomson Course Technology PTR, 2005. 
+
+[9] R. Ramadan, “The Game Development Life Cycle Guidelines,” in 
+However, our proposed game testing method is still too International Conference on Advanced Computer Science and 
+
+general. Some improvement can be done, such as develop Information Systems, Bali, 2013, pp. 95–100. 
+game testing method for specific game type/genre or [10] R. Ramadan, The Game Development Life Cycle Handbook, 
+expanding the game quality factors to include more quality unpublished. 
+
+factors not just derived from IEEE STD 1061, ISO 25011 [11] Software Engineering - Product Quality - Quality Model, ISO/IEC 
+9126-1, 2001. 
+
+SQuaRE, and Fullerton model, but also from other resources. 
+Overall, our proposed method is work and sensible. [12] Software Engineering - Product Quality - External, ISO/IEC 9126-2, 
+
+2002. 
+[13] Software Engineering - Product Quality - Internal, ISO/IEC 9126-3, 
+
+VII. CONCLUSION AND FUTURE WORKS 2003. 
+
+From the combination and reduction of both existing [14] Systems and Software Engineering - Systems and Software Quality 
+Requirements and Evaluation (SQuaRE) – Measurement of quality in 
+
+software quality model and game quality model, we found that use, ISO/IEC 25022, 2012. 
+the relevant quality for game consists of 1) user experience [15] D. Dharma, The Parameter of Games (translated from Tolak Ukur 
+with subfactors of fun, balance, and usability, 2) functional Game). June 2014. 
+with subfactors of feature availability, performance, [16] G. Myers. (2013, July 9). Types of Fun in Video Games (Gamasutra). 
+internally complete, and service compatibility, 3) [Online]. Available: http://gamasutra.com/blogs/GryphonMyers/201307 
+maintainability, and 4) portability. These quality factors and 09/195899/Types_of_Fun_in_Video_Games.php?print=1. 
+subfactors become the discipline of the proposed game testing [17] J. Juul, The Art of Failure: An Essay on the Pain of Playing Video 
+method. The proposed game testing method has more compact Games, Cambridge: MIT Press, 2013. 
+quality coverage than ISO 25010 SQuaRE, wider coverage [18] G. Costikyan, Uncertainty in Games, Cambridge: MIT Press, 2013. 
+than IEEE STD-1061 and Fullerton Game Quality. The [19] IEEE Standard Glossary of Software Engineering Terminology, IEEE 
+proposed game testing was tested to study cases to assess Std 610.12, 1990. 
+
+whether those games has achieved the appropriate game [20] Facebook. (2014). Facebook Developers. [Online]. Available: 
+https://developers.facebook.com/. 
+
+quality or not. The evaluation towards the game study cases 
+shown that the proposed method could provide some [21] Twitter. (2014). Twitter Developers. [Online]. Available: 
+
+https://dev.twitter.com/. 
+meaningful results for game developer to measure the quality 
+achievement of their product. Furthermore, the results can be 
+
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:10 UTC from IEEE Xplore.  Restrictions apply. 
+
+
+
+	   APPENDIX 
+	    
+
+A. Pro	  ject Dice Test Result 
+Portability 	   Value  Usability Mean Judgement
+Platform 	   2 Layout 9 Excellent 
+
+Understandability 
+Performanc	  e Mean f(x) Judgement Maintainability Mean/Modus Judgement Fulfillingness 6,2 Quite good
+Average FP	  S 45  Good, but not ideal LoC 958 Undetermined Back 7,6 Quite good
+Min FPS 	   43,2  Files 92 Undetermined Options 7,4 Quite good
+Error Rate 1,8 0,04 Cyclomatic Complexity 371 Undetermined Achievements 7,1 Quite good
+Fun 	   Mean f(x) Judgement Critiques Suggestion Leaderboards 7,1 Quite good
+Retention 	   10,8 -0,28 Not fun enough - - Channel Selection 9 Excellent
+Gameplay 7,2  Quite good Gameplay so far so good Add new content (e.g. Cards) Pause 8,4 Good 
+Graphics 	   7,85  Quite good Polished, but too dark and gloomy Brighten up the graphics and themes Store 7,6 Quite good
+Sound 5,65  Acceptable BGM is annoying after a long-term Change the music to heartwarming BGM Icon Consistency 9 Excellent 
+
+	   playthrough 
+Balanced Mean/ f(x) Judgement Critiques Suggestion Control 9,05 Excellent
+
+Modus Understandability 
+
+Tutorial 63,9 s 0,065 A little harder Tutorial is a little harder than expected Make it easier to grasp Intuitiveness 8,7 Good
+duration 
+Tutorial is 7,1  Quite good - - Tutorial Effects 7,2 Quite good
+helpful 
+Effort 6,8  As expected - - Feature Value f(x)
+needed Availability 
+
+Punishment No  As expected - - Successful 63/65 0,969
+punishment functional test 
+
+Reward Reward  As expected Reward does not change anything - Failure functional 0/65 0
+useless test 
+
+Fairness Mostly fair  Mostly fair - - Unable to test 2/65 0,031
+functions 
+
+Learning Exponential  Match At early point game become too hard Make some early levels easier but not too Service Work/
+Curve easy Compatibility not work 
+Cheat Yes  Match - - Facebook Login  
+Cheat Fair  Mostly fair Cheat makes the game a lot easier, but - Facebook Share  
+Fairness only available in small number Twitter Tweet  
+
+B. Project Trash 
+Portability Value  Usability Mean Judgement
+Platform 1 Layout 5.8 Acceptable
+
+Understandability 
+Performance Mean f(x) Judgement Maintainability Mean/Modus Judgement Fulfillingness 5.8 Acceptable
+Average FPS 60,2  Good LoC 725 Undetermined Back 3.6 Bad
+Min FPS 59,6  Files 41 Undetermined Options 3.1 Bad
+Error Rate 0,6 0,01 Cyclomatic Complexity 342 Undetermined Leaderboards 7 Quite good 
+Fun Mean f(x) Judgement Critiques Suggestion Pause 1.4 Unacceptable 
+Retention 208,6 s +0,159 Exceed expectation - - Icon Consistency 5.4.5 Acceptable
+Gameplay 6,05  Acceptable Quite innovative, but not tutorial Include tutorial how to play Control 4.3 Quite bad
+
+how to play. Understandability 
+Graphics 5,55  Acceptable Animation is still rigid, not smooth Change all the arts in the game.  Intuitiveness 2.1 Unacceptable 
+
+enough 
+Sound 6,2  Acceptable BGM is OK Include different BGM in main Tutorial Effects 1.1 Excellent 
+
+menu 
+Mean/ Feature Value f(x)
+
+Balanced f(x) Judgement Critiques Suggestion 
+Modus Availability 
+
+Tutorial 36,5 s +0,392 Hard  Successful 32/47 0,6809
+Difficulty functional test 
+Tutorial is 0  Unacceptable No tutorial at all. Game is not Make tutorial Failure functional 6/47 0,1277
+helpful intuitive enough. No help at all. test 
+Effort 5,6  Too hard Players must search by themselves - Unable to test 9/47 0,1915
+needed how to figure out the game functions 
+
+Punishment Mostly  As expected - - Service Work/not work
+natural Compatibility 
+
+Reward Reward  As expected Reward does not change anything - Facebook Login × 
+useless 
+
+Fairness Rather fair  Not as The game is not balanced enough - Facebook Share × 
+expected 
+
+Learning Logarithmic  Not as The game should be easy at start Make tutorial Twitter Tweet × 
+Curve expected (exponential), but players find it 
+
+otherwise 
+Boss Harder  As expected Boss should give a little depth and -
+
+extra challenge, and players feel it. 
+
+ 
+ 
+
+Authorized licensed use limited to: Duale Hochschule Baden -Wurttemberg. Downloaded on April 06,2026 at 18:46:10 UTC from IEEE Xplore.  Restrictions apply.

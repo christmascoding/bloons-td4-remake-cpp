@@ -1,0 +1,5 @@
+Allows detection of 
+--- RECORDSEPARATOR ---
+camo bloons for any 
+--- RECORDSEPARATOR ---
+towers in the radius.

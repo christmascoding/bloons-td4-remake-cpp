@@ -1,0 +1,7 @@
+Shoots a bomb that explodes on impact. Can 
+--- RECORDSEPARATOR ---
+pop any sort of bloon except black bloons. 
+--- RECORDSEPARATOR ---
+Attacks quite slowly but can destroy many 
+--- RECORDSEPARATOR ---
+bloons per shot.

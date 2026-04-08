@@ -1,0 +1,7 @@
+Monkey Glue is placed directly on the track. It 
+--- RECORDSEPARATOR ---
+slows down bloons that touch it. One splat is 
+--- RECORDSEPARATOR ---
+sufficient to slow 20 bloons. Use it to control 
+--- RECORDSEPARATOR ---
+the flow of tricky multi-path tracks.

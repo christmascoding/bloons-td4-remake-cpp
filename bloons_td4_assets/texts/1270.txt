@@ -1,0 +1,7 @@
+Glue Gunners shoot a glob of glue that slows 
+--- RECORDSEPARATOR ---
+down a single bloon. Can only pop bloons if it 
+--- RECORDSEPARATOR ---
+has the corrosive glue upgrade. Best placed 
+--- RECORDSEPARATOR ---
+near the start of bloon tracks.

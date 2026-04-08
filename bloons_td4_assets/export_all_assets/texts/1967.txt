@@ -1,0 +1,5 @@
+Hurls a burning ball 
+--- RECORDSEPARATOR ---
+of flame that 
+--- RECORDSEPARATOR ---
+explodes on impact.

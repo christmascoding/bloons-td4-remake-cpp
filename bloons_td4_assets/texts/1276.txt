@@ -1,0 +1,7 @@
+Monkey Buccaneers can only be placed in 
+--- RECORDSEPARATOR ---
+water. They shoot a single heavy dart. 
+--- RECORDSEPARATOR ---
+Upgrades include grape shot, crow's nest, and 
+--- RECORDSEPARATOR ---
+battleship.

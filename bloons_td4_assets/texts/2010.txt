@@ -1,0 +1,7 @@
+Every 15 seconds the 
+--- RECORDSEPARATOR ---
+factory generates a storm 
+--- RECORDSEPARATOR ---
+of short-lived spikes, 
+--- RECORDSEPARATOR ---
+filling up the whole track.

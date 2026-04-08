@@ -1,0 +1,7 @@
+Boomerang Thrower throws a boomerang that 
+--- RECORDSEPARATOR ---
+follows a curved path back to the thrower. 
+--- RECORDSEPARATOR ---
+Has good range and can pop up to 3 bloons at 
+--- RECORDSEPARATOR ---
+once.

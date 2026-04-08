@@ -1,0 +1,5 @@
+Dart Monkey throws a single dart at nearby 
+--- RECORDSEPARATOR ---
+bloons. Can pop 1 bloon at a time unless is 
+--- RECORDSEPARATOR ---
+upgraded to piercing darts.

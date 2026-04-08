@@ -1,0 +1,7 @@
+Makes the darts fly out 
+--- RECORDSEPARATOR ---
+with greater speed, and 
+--- RECORDSEPARATOR ---
+makes them pop up to 3 
+--- RECORDSEPARATOR ---
+bloons at once.

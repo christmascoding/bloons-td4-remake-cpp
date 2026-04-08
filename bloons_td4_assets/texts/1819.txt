@@ -1,0 +1,5 @@
+Lasers can pop 2 
+--- RECORDSEPARATOR ---
+bloons at once, and 
+--- RECORDSEPARATOR ---
+pop frozen bloons.

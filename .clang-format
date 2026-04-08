@@ -1,0 +1,33 @@
+---
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 120
+AccessModifierOffset: -4
+ConstructorInitializerIndentWidth: 4
+ContinuationIndentWidth: 4
+
+# Brace style: opening brace on same line (K&R style)
+BreakBeforeBraces: Attach
+
+# Short functions/lambdas can stay on one line
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortLambdasOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: WithoutElse
+AllowShortLoopsOnASingleLine: false
+
+# Keep includes in their original grouping order
+SortIncludes: Never
+IncludeBlocks: Preserve
+
+# Pointer/reference alignment: left (int* p, not int *p)
+PointerAlignment: Left
+ReferenceAlignment: Left
+
+# Initializer lists
+PackConstructorInitializers: CurrentLine
+BreakConstructorInitializers: BeforeComma
+
+# Misc
+SpaceBeforeCpp11BracedList: false
+Cpp11BracedListStyle: true
+Standard: c++17

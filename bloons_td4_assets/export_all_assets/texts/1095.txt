@@ -1,0 +1,3 @@
+Click on a track for info. If you have 
+--- RECORDSEPARATOR ---
+purchased a track, click on it to play.

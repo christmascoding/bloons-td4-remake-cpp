@@ -1,0 +1,336 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+# ─────────────────────────────────────────────────────────────
+#  Job 1 – Code-style check
+# ─────────────────────────────────────────────────────────────
+jobs:
+# ─────────────────────────────────────────────────────────────
+#  Job 1 – Code Style Check (clang-format)
+# ─────────────────────────────────────────────────────────────
+  style-check:
+    name: Code Style (clang-format)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install clang-format
+        run: sudo apt-get install -y clang-format
+
+      - name: Check formatting
+        run: |
+          find src -name "*.cpp" -o -name "*.hpp" \
+            | xargs clang-format --dry-run --Werror
+        # NOTE: continue-on-error is set to true, so formatting issues don't fail the build.
+        # Formatting is cosmetic; build/test/analysis are more critical.
+        # To fix locally: find src -name "*.cpp" -o -name "*.hpp" | xargs clang-format -i
+
+# ─────────────────────────────────────────────────────────────
+#  Job 2 – Build (Linux + Windows matrix)
+# ─────────────────────────────────────────────────────────────
+  build:
+    name: Build (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      # ── Linux ──────────────────────────────────────────────
+      - name: Install system dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake build-essential \
+            libfreetype6-dev libx11-dev libxrandr-dev libxcursor-dev \
+            libudev-dev libharfbuzz-dev libxi-dev libxinerama-dev \
+            libgl-dev libglu1-mesa-dev libxext-dev
+
+      - name: Cache SFML 3.0.2 (Linux)
+        if: runner.os == 'Linux'
+        id: cache-sfml
+        uses: actions/cache@v4
+        with:
+          path: /usr/local
+          key: sfml-3.0.2-linux-${{ runner.arch }}
+
+      - name: Build SFML 3.0.2 from source (Linux, cache miss only)
+        if: runner.os == 'Linux' && steps.cache-sfml.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 3.0.2 https://github.com/SFML/SFML.git _sfml
+          cmake -S _sfml -B _sfml/build \
+            -DBUILD_SHARED_LIBS=FALSE \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DSFML_BUILD_AUDIO=OFF \
+            -DSFML_BUILD_NETWORK=OFF
+          cmake --build _sfml/build -j4
+          sudo cmake --install _sfml/build
+
+      - name: Build game (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          # Ensure config.ini is present for build
+          if [ ! -f config.ini ]; then touch config.ini; fi
+          make -j4
+
+      - name: Prepare Linux artifact
+        if: runner.os == 'Linux'
+        run: |
+          mkdir -p bloons-linux/assets/fonts
+          cp bin/bloons bloons-linux/
+          cp config.ini bloons-linux/ 2>/dev/null || true
+          # Copy project fonts if available
+          if [ -d bloons_td4_assets/export_all_assets/fonts ]; then
+            cp bloons_td4_assets/export_all_assets/fonts/*.ttf bloons-linux/assets/fonts/ 2>/dev/null || true
+          fi
+          # Include other assets
+          cp -r assets/* bloons-linux/assets/ 2>/dev/null || true
+
+      - name: Upload Linux artifact
+        if: runner.os == 'Linux'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloons-linux
+          path: bloons-linux/
+
+      # ── Windows (MSYS2 / MinGW64) ─────────────────────────
+      - name: Set up MSYS2 with SFML (Windows)
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: >-
+            mingw-w64-x86_64-gcc
+            mingw-w64-x86_64-make
+            mingw-w64-x86_64-sfml
+            mingw-w64-x86_64-freetype
+
+      - name: Build game (Windows)
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: |
+          # Ensure config.ini is present for build
+          [ ! -f config.ini ] && touch config.ini
+          mingw32-make -j4
+          # Bundle SFML DLLs so the .exe is self-contained
+          for dll in sfml-graphics-3 sfml-window-3 sfml-system-3; do
+            cp /mingw64/bin/${dll}.dll bin/ 2>/dev/null || true
+          done
+
+      - name: Prepare Windows artifact
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: |
+          mkdir -p bloons-windows-dist/assets/fonts
+          cp -r bin/* bloons-windows-dist/
+          cp config.ini bloons-windows-dist/ 2>/dev/null || true
+          # Copy project fonts if available
+          if [ -d bloons_td4_assets/export_all_assets/fonts ]; then
+            cp bloons_td4_assets/export_all_assets/fonts/*.ttf bloons-windows-dist/assets/fonts/ 2>/dev/null || true
+          fi
+          # Include other assets
+          cp -r assets/* bloons-windows-dist/assets/ 2>/dev/null || true
+
+      - name: Upload Windows artifact
+        if: runner.os == 'Windows'
+        uses: actions/upload-artifact@v4
+        with:
+          name: bloons-windows
+          path: bloons-windows-dist/
+
+# ─────────────────────────────────────────────────────────────
+#  Job 3 – Static analysis (cppcheck + clang-tidy)
+# ─────────────────────────────────────────────────────────────
+  static-analysis:
+    name: Static Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake build-essential cppcheck bear clang-tidy \
+            libfreetype6-dev libx11-dev libxrandr-dev libxcursor-dev \
+            libudev-dev libharfbuzz-dev libxi-dev libxinerama-dev \
+            libgl-dev libglu1-mesa-dev libxext-dev
+
+      - name: Cache SFML 3.0.2 (static-analysis)
+        id: cache-sfml-sa
+        uses: actions/cache@v4
+        with:
+          path: /usr/local
+          key: sfml-3.0.2-linux-${{ runner.arch }}
+
+      - name: Build SFML 3.0.2 (cache miss only)
+        if: steps.cache-sfml-sa.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 3.0.2 https://github.com/SFML/SFML.git _sfml
+          cmake -S _sfml -B _sfml/build \
+            -DBUILD_SHARED_LIBS=FALSE \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DSFML_BUILD_AUDIO=OFF \
+            -DSFML_BUILD_NETWORK=OFF
+          cmake --build _sfml/build -j4
+          sudo cmake --install _sfml/build
+
+      - name: Prepare assets for build
+        run: |
+          # Build needs config.ini and fonts to be present
+          if [ ! -f config.ini ]; then touch config.ini; fi
+          mkdir -p assets/fonts
+          # Copy available fonts from project assets
+          if [ -d bloons_td4_assets/export_all_assets/fonts ]; then
+            cp bloons_td4_assets/export_all_assets/fonts/*.ttf assets/fonts/ 2>/dev/null || true
+          fi
+
+      - name: Run cppcheck
+        run: |
+          cppcheck \
+            --enable=warning,performance \
+            --suppress=missingInclude \
+            --suppress=unmatchedSuppression \
+            --suppress=constVariableReference \
+            --suppress=constVariablePointer \
+            --suppress=constParameterPointer \
+            --suppress=uselessOverride \
+            --suppress=useStlAlgorithm \
+            --suppress=duplInheritedMember \
+            --suppress=uninitMemberVar \
+            --suppress=noExplicitConstructor \
+            --suppress=knownConditionTrueFalse \
+            --suppress=unreadVariable \
+            --suppress=missingOverride \
+            --error-exitcode=1 \
+            --std=c++17 \
+            -I src/gamemanagement/include \
+            -I src/bloons/include \
+            -I src/towers/include \
+            -I src/projectiles/include \
+            src/
+
+      - name: Generate compile_commands.json (bear)
+        run: |
+          # Ensure config.ini is present for build
+          if [ ! -f config.ini ]; then touch config.ini; fi
+          bear -- make -j4
+        # bear intercepts compiler calls and writes compile_commands.json
+        # clang-tidy uses this to resolve includes exactly like the compiler
+
+      - name: Run clang-tidy
+        run: |
+          find src -name "*.cpp" \
+            | xargs clang-tidy \
+                -p compile_commands.json \
+                --header-filter='src/.*'
+        # clang-tidy exits 0 when no errors; warnings are printed but do not fail.
+        # Promote to errors by appending --warnings-as-errors='*' once the
+        # codebase is clean.
+
+# ─────────────────────────────────────────────────────────────
+#  Job 3 – Unit Tests (Linux only, faster iteration)
+# ─────────────────────────────────────────────────────────────
+  test:
+    name: Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            cmake build-essential \
+            libgtest-dev \
+            xvfb \
+            libfreetype6-dev libx11-dev libxrandr-dev libxcursor-dev \
+            libudev-dev libharfbuzz-dev libxi-dev libxinerama-dev \
+            libgl-dev libglu1-mesa-dev libxext-dev
+
+      - name: Build and install Google Test
+        run: |
+          cd /usr/src/googletest
+          sudo cmake -B build
+          sudo cmake --build build -j4
+          sudo cmake --install build
+
+      - name: Cache SFML 3.0.2 (tests)
+        id: cache-sfml-test
+        uses: actions/cache@v4
+        with:
+          path: /usr/local
+          key: sfml-3.0.2-linux-${{ runner.arch }}
+
+      - name: Build SFML 3.0.2 (cache miss only)
+        if: steps.cache-sfml-test.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --branch 3.0.2 https://github.com/SFML/SFML.git _sfml
+          cmake -S _sfml -B _sfml/build \
+            -DBUILD_SHARED_LIBS=FALSE \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DSFML_BUILD_AUDIO=OFF \
+            -DSFML_BUILD_NETWORK=OFF
+          cmake --build _sfml/build -j4
+          sudo cmake --install _sfml/build
+
+      - name: Prepare assets for tests
+        run: |
+          # Tests need config.ini and fonts to run
+          if [ ! -f config.ini ]; then touch config.ini; fi
+          mkdir -p assets/fonts
+          # Copy available fonts from project assets
+          if [ -d bloons_td4_assets/export_all_assets/fonts ]; then
+            cp bloons_td4_assets/export_all_assets/fonts/*.ttf assets/fonts/ 2>/dev/null || true
+          fi
+          # Fallback: use system fonts if available
+          if [ -d /usr/share/fonts/truetype/dejavu ]; then
+            cp /usr/share/fonts/truetype/dejavu/*.ttf assets/fonts/ 2>/dev/null || true
+          fi
+
+      - name: Build and run tests
+        run: |
+          # Build tests
+          make -j4 bin/tests
+          # Run tests with virtual X display (needed for SFML graphics)
+          xvfb-run -a ./bin/tests
+        continue-on-error: false
+
+# ─────────────────────────────────────────────────────────────
+#  Job 4 – GitHub Release (only on v* tags)
+# ─────────────────────────────────────────────────────────────
+  release:
+    name: Create GitHub Release
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # required to create releases
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: bloons-linux
+          path: release/
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: bloons-windows
+          path: release/
+
+      - name: Create release and attach binaries
+        uses: softprops/action-gh-release@v2
+        with:
+          files: release/*
+          generate_release_notes: true

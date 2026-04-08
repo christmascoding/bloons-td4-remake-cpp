@@ -1,0 +1,5 @@
+Increases money 
+--- RECORDSEPARATOR ---
+generated to 120 
+--- RECORDSEPARATOR ---
+per round.

@@ -1,0 +1,7 @@
+Ice Towers freeze nearby bloons when they 
+--- RECORDSEPARATOR ---
+attack. Frozen bloons are immune to sharp 
+--- RECORDSEPARATOR ---
+things. Use with exploding things for 
+--- RECORDSEPARATOR ---
+maximum effectiveness. 

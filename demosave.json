@@ -1,0 +1,181 @@
+{
+  "currentRound": 21,
+  "difficultyMultiplier": 1.0,
+  "lives": 200,
+  "mapId": 1,
+  "money": 89561,
+  "towers": [
+    {
+      "index": 2,
+      "targetMode": 0,
+      "totalSpent": 2115,
+      "upgradeLevel": 4,
+      "x": 231.50619506835938,
+      "y": 280.57080078125
+    },
+    {
+      "index": 5,
+      "targetMode": 0,
+      "totalSpent": 270,
+      "upgradeLevel": 2,
+      "x": 575.6049194335938,
+      "y": 143.44677734375
+    },
+    {
+      "index": 11,
+      "targetMode": 0,
+      "totalSpent": 3485,
+      "upgradeLevel": 3,
+      "x": 800.7901000976563,
+      "y": 59.275543212890625
+    },
+    {
+      "index": 11,
+      "targetMode": 0,
+      "totalSpent": 1360,
+      "upgradeLevel": 2,
+      "x": 803.5555419921875,
+      "y": 135.9385223388672
+    },
+    {
+      "index": 14,
+      "targetMode": 0,
+      "totalSpent": 800,
+      "upgradeLevel": 3,
+      "x": 586.2716064453125,
+      "y": 541.383056640625
+    },
+    {
+      "index": 14,
+      "targetMode": 0,
+      "totalSpent": 250,
+      "upgradeLevel": 1,
+      "x": 704.0,
+      "y": 538.616943359375
+    },
+    {
+      "index": 12,
+      "targetMode": 0,
+      "totalSpent": 0,
+      "upgradeLevel": 0,
+      "x": 356.74072265625,
+      "y": 610.9330444335938
+    },
+    {
+      "index": 10,
+      "targetMode": 0,
+      "totalSpent": 9010,
+      "upgradeLevel": 4,
+      "x": 329.8765563964844,
+      "y": 315.34576416015625
+    },
+    {
+      "hasMortarTarget": true,
+      "index": 8,
+      "mortarTargetX": 690.9630126953125,
+      "mortarTargetY": 283.3370056152344,
+      "targetMode": 0,
+      "totalSpent": 170,
+      "upgradeLevel": 1,
+      "x": 832.7901611328125,
+      "y": 489.61578369140625
+    },
+    {
+      "index": 4,
+      "targetMode": 0,
+      "totalSpent": 0,
+      "upgradeLevel": 0,
+      "x": 733.2345581054688,
+      "y": 255.2799072265625
+    },
+    {
+      "index": 3,
+      "targetMode": 0,
+      "totalSpent": 690,
+      "upgradeLevel": 3,
+      "x": 457.8765563964844,
+      "y": 131.98683166503906
+    },
+    {
+      "index": 1,
+      "targetMode": 0,
+      "totalSpent": 0,
+      "upgradeLevel": 0,
+      "x": 649.8765869140625,
+      "y": 430.7354736328125
+    },
+    {
+      "index": 7,
+      "targetMode": 0,
+      "totalSpent": 0,
+      "upgradeLevel": 0,
+      "x": 501.7283935546875,
+      "y": 145.422607421875
+    },
+    {
+      "index": 0,
+      "targetMode": 0,
+      "totalSpent": 1385,
+      "upgradeLevel": 4,
+      "x": 421.5308837890625,
+      "y": 464.3249206542969
+    },
+    {
+      "index": 6,
+      "targetMode": 0,
+      "totalSpent": 1000,
+      "upgradeLevel": 1,
+      "x": 218.86419677734375,
+      "y": 546.520263671875
+    },
+    {
+      "index": 0,
+      "targetMode": 1,
+      "totalSpent": 1385,
+      "upgradeLevel": 4,
+      "x": 327.50616455078125,
+      "y": 215.36773681640625
+    },
+    {
+      "index": 1,
+      "targetMode": 0,
+      "totalSpent": 0,
+      "upgradeLevel": 0,
+      "x": 618.6666259765625,
+      "y": 432.7113037109375
+    },
+    {
+      "index": 1,
+      "targetMode": 0,
+      "totalSpent": 0,
+      "upgradeLevel": 0,
+      "x": 685.43212890625,
+      "y": 413.7431335449219
+    },
+    {
+      "index": 1,
+      "targetMode": 0,
+      "totalSpent": 0,
+      "upgradeLevel": 0,
+      "x": 617.8765258789063,
+      "y": 397.1459655761719
+    },
+    {
+      "index": 12,
+      "targetMode": 0,
+      "totalSpent": 0,
+      "upgradeLevel": 0,
+      "x": 352.79010009765625,
+      "y": 569.8353271484375
+    },
+    {
+      "index": 12,
+      "targetMode": 0,
+      "totalSpent": 0,
+      "upgradeLevel": 0,
+      "x": 323.16046142578125,
+      "y": 591.174560546875
+    }
+  ],
+  "version": 1
+}

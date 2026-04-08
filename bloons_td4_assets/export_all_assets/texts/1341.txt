@@ -1,0 +1,9 @@
+The Dartling Gun operates under your orders! 
+--- RECORDSEPARATOR ---
+The gun spews a fast stream of darts to 
+--- RECORDSEPARATOR ---
+wherever your mouse is during a round, 
+--- RECORDSEPARATOR ---
+allowing you to direct firepower exactly 
+--- RECORDSEPARATOR ---
+where you need it when you need it.

@@ -1,0 +1,7 @@
+You can now upgrade your missile launchers to 
+--- RECORDSEPARATOR ---
+MOAB maulers. These irate flying torpedoes 
+--- RECORDSEPARATOR ---
+have a special dislike of MOABS and BFBs, 
+--- RECORDSEPARATOR ---
+causing 10x damage to them.

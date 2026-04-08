@@ -1,0 +1,5 @@
+Banana plantation 
+--- RECORDSEPARATOR ---
+generates 250 
+--- RECORDSEPARATOR ---
+money per round.

@@ -1,0 +1,5 @@
+Increases the fire 
+--- RECORDSEPARATOR ---
+rate of the tack 
+--- RECORDSEPARATOR ---
+shooter.

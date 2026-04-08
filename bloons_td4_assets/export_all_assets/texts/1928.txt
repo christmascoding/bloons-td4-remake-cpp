@@ -1,0 +1,7 @@
+Increases attack 
+--- RECORDSEPARATOR ---
+speed of all towers 
+--- RECORDSEPARATOR ---
+within the monkey 
+--- RECORDSEPARATOR ---
+beacon's radius.

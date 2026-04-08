@@ -1,0 +1,5 @@
+Increased freeze 
+--- RECORDSEPARATOR ---
+time and attack 
+--- RECORDSEPARATOR ---
+radius.

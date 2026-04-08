@@ -1,0 +1,7 @@
+The Spike Factory regularly generates dozens 
+--- RECORDSEPARATOR ---
+of Road Spikes and automatically drops them 
+--- RECORDSEPARATOR ---
+on the track near by. Left over spikes 
+--- RECORDSEPARATOR ---
+disappear at the end of each round.
